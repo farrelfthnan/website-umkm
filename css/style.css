@@ -755,9 +755,6 @@ fieldset label {
     height: 210px;
   }
 }
-<<<<<<< HEAD
-=======
-
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -797,4 +794,66 @@ fieldset label {
   color: #64748b;
   font-weight: 700;
 }
->>>>>>> f2a7996 (feat: add DOM product filter rendering and event handling)
+.filter-button:hover,
+.filter-button:focus-visible {
+  border-color: var(--color-primary, #6f3b1f);
+  outline: 3px solid rgb(111 59 31 / 20%);
+  outline-offset: 2px;
+}
+
+.filter-button.is-active {
+  background: var(--color-primary, #6f3b1f);
+  border-color: var(--color-primary, #6f3b1f);
+  color: #ffffff;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  border: 1px dashed #94a3b8;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.field-error {
+  min-height: 1.4rem;
+  margin: 0;
+  color: #b91c1c;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 15%);
+}
+
+.button-secondary {
+  background: #2563eb;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-secondary:hover {
+  background: #1d4ed8;
+}
+
+.button-ghost {
+  background: #e2e8f0;
+  color: #172033;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-ghost:hover {
+  background: #cbd5e1;
+}
