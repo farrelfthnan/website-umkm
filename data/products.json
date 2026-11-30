@@ -1,0 +1,38 @@
+[
+  {
+    "id": "kopi-tubruk-signature",
+    "name": "Kopi Tubruk Signature",
+    "category": "Kopi",
+    "price": 45000,
+    "stock": 12,
+    "featured": true,
+    "description": "Karakter cokelat dan kacang dengan body yang kuat."
+  },
+  {
+    "id": "cold-brew-aren",
+    "name": "Cold Brew Aren",
+    "category": "Kopi",
+    "price": 22000,
+    "stock": 4,
+    "featured": false,
+    "description": "Kopi dingin dengan rasa ringan dan manis aren seimbang."
+  },
+  {
+    "id": "paket-seduh-rumahan",
+    "name": "Paket Seduh Rumahan",
+    "category": "Bundling",
+    "price": 75000,
+    "stock": 0,
+    "featured": false,
+    "description": "Kopi 250 gram, filter, dan panduan seduh untuk pemula."
+  },
+  {
+    "id": "biji-kopi-arabika-pekalongan",
+    "name": "Biji Kopi Arabika Pekalongan",
+    "category": "Kopi",
+    "price": 85000,
+    "stock": 8,
+    "featured": false,
+    "description": "Biji kopi arabika pilihan khas Pekalongan dengan aroma seimbang."
+  }
+]
