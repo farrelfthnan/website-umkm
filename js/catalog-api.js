@@ -37,28 +37,36 @@ function statusStok(stok) {
 }
 
 function createProductCard(product) {
-  const card = document.createElement("article");
-  card.classList.add("js-product-card");
+  const column = document.createElement("article");
+  column.classList.add("col-md-6", "col-lg-4");
+
+  const card = document.createElement("div");
+  card.classList.add("card", "js-product-card", "h-100", "shadow-sm");
+
+  const body = document.createElement("div");
+  body.classList.add("card-body", "d-flex", "flex-column", "gap-2");
 
   if (product.featured) {
     const badge = document.createElement("span");
-    badge.classList.add("product-badge");
+    badge.classList.add("badge", "text-bg-warning", "align-self-start");
     badge.textContent = "Unggulan";
-    card.append(badge);
+    body.append(badge);
   }
 
   const title = document.createElement("h3");
+  title.classList.add("h5", "card-title", "mb-0");
   title.textContent = product.name;
 
   const category = document.createElement("p");
-  category.classList.add("category-note");
+  category.classList.add("category-note", "mb-0");
   category.textContent = product.category;
 
   const desc = document.createElement("p");
+  desc.classList.add("card-text", "mb-0");
   desc.textContent = product.description ?? "";
 
   const price = document.createElement("p");
-  price.classList.add("price");
+  price.classList.add("price", "mb-0");
   price.textContent = formatRupiah(product.price);
 
   const stock = document.createElement("span");
@@ -71,30 +79,35 @@ function createProductCard(product) {
 
   const hideButton = document.createElement("button");
   hideButton.type = "button";
-  hideButton.classList.add("button");
-  hideButton.style.marginTop = "0.5rem";
+  hideButton.classList.add("btn", "btn-outline-secondary", "mt-auto", "align-self-start");
   hideButton.textContent = "Sembunyikan";
   hideButton.addEventListener("click", () => {
-    card.remove();
+    column.remove();
     if (produkRingkasan) {
       produkRingkasan.textContent = "Satu kartu disembunyikan dari tampilan sementara.";
     }
   });
 
-  card.append(title, category, desc, price, stock, hideButton);
-  return card;
+  body.append(title, category, desc, price, stock, hideButton);
+  card.append(body);
+  column.append(card);
+  return column;
 }
 
 function createEmptyState(category) {
+  const wrapper = document.createElement("div");
+  wrapper.classList.add("col-12");
+
   const empty = document.createElement("p");
-  empty.classList.add("empty-state");
-  empty.style.gridColumn = "1 / -1";
+  empty.classList.add("empty-state", "mb-0");
   empty.style.padding = "1rem";
   empty.style.border = "1px dashed #94a3b8";
   empty.style.borderRadius = "1rem";
   empty.style.textAlign = "center";
   empty.textContent = `Belum ada produk pada kategori ${category}.`;
-  return empty;
+
+  wrapper.append(empty);
+  return wrapper;
 }
 
 function updateFeaturedSummary(allProducts) {

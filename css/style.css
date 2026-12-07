@@ -21,6 +21,9 @@
   --space-4: 1.5rem;
   --space-5: 2rem;
 
+  --space-section: 2.5rem;
+  --space-card: 1.25rem;
+
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.5rem;
@@ -119,7 +122,7 @@ footer p {
 }
 
 .page {
-  padding-block: var(--space-5);
+  padding-block: var(--space-section);
 }
 
 .nav {
@@ -309,8 +312,9 @@ li {
   border-radius: var(--radius-md);
 }
 
-button,
-.button {
+/* Mencegah style tombol custom menimpa .btn, .accordion-button, dan .filter-button */
+.button,
+button:not(.btn):not(.accordion-button):not(.filter-button) {
   display: inline-block;
   padding: var(--space-2) var(--space-3);
   color: var(--color-surface);
@@ -323,8 +327,8 @@ button,
   border-radius: var(--radius-sm);
 }
 
-button:hover,
-.button:hover {
+.button:hover,
+button:not(.btn):not(.accordion-button):not(.filter-button):hover {
   color: var(--color-surface);
   background: var(--color-primary-strong);
 }
@@ -355,7 +359,7 @@ button:hover,
 table,
 form {
   margin-block: var(--space-3);
-  padding: var(--space-3);
+  padding: var(--space-card);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -407,8 +411,11 @@ caption {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding-inline: max(var(--space-3), 2vw);
-  padding-top: calc(var(--space-5) + var(--space-2));
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  white-space: normal;
 }
 
 .product-card h3,
@@ -423,8 +430,8 @@ caption {
 
 .product-badge {
   position: absolute;
-  inset-block-start: var(--space-2);
-  inset-inline-end: var(--space-2);
+  top: var(--space-2);
+  right: var(--space-card);
   padding: 0.25rem var(--space-2);
   color: var(--color-primary-strong);
   font-size: 0.875rem;
@@ -434,8 +441,8 @@ caption {
 }
 
 .price {
-  font-weight: 700;
-  color: var(--color-primary);
+  font-weight: 800;
+  color: var(--color-primary-strong);
 }
 
 .card-actions {
@@ -585,10 +592,8 @@ fieldset label {
   margin: 0;
 }
 
+/* Katalog Produk Dinamis & Integrasi Grid Bootstrap */
 .js-product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-  gap: var(--space-4);
   margin-block: var(--space-4);
 }
 
@@ -597,7 +602,6 @@ fieldset label {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
@@ -618,7 +622,7 @@ fieldset label {
 .stock-badge {
   display: inline-flex;
   align-self: flex-start;
-  margin-block-start: var(--space-1);
+  margin-block-start: var(--space-2);
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-pill);
   font-size: 0.85rem;
@@ -635,6 +639,11 @@ fieldset label {
 .stock-badge.empty {
   background: #fee2e2;
   color: #991b1b;
+}
+
+#produk-unggulan {
+  font-weight: 700;
+  color: var(--color-primary);
 }
 
 .order-note {
@@ -681,7 +690,6 @@ fieldset label {
   }
 }
 
-
 /* Mengatur ukuran gambar pada halaman produk */
 .media-card {
   max-width: 650px;
@@ -697,7 +705,6 @@ fieldset label {
   border-radius: 12px;
 }
 
-/* Tampilan HP */
 @media (max-width: 600px) {
   .media-card {
     max-width: 100%;
@@ -708,9 +715,7 @@ fieldset label {
   }
 }
 
-
 /* GALERI KOPI NUSA */
-
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -733,7 +738,6 @@ fieldset label {
 }
 
 /* AUDIO PLAYER */
-
 .audio-player {
   max-width: 450px;
   margin: 20px 0;
@@ -744,8 +748,6 @@ fieldset label {
   width: 100%;
 }
 
-/* TAMPILAN HP */
-
 @media (max-width: 600px) {
   .gallery-grid {
     grid-template-columns: 1fr;
@@ -755,6 +757,8 @@ fieldset label {
     height: 210px;
   }
 }
+
+/* TOOLBAR & FILTER */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -763,10 +767,10 @@ fieldset label {
 }
 
 .filter-button {
-  border: 1px solid var(--color-border, #cbd5e1);
-  border-radius: 999px;
-  background: #ffffff;
-  color: var(--color-text, #1f2937);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
   padding: 0.65rem 1rem;
   font-weight: 700;
   cursor: pointer;
@@ -774,49 +778,28 @@ fieldset label {
 
 .filter-button:hover,
 .filter-button:focus-visible {
-  border-color: var(--color-primary, #6f3b1f);
+  border-color: var(--color-primary);
   outline: 3px solid rgb(111 59 31 / 20%);
   outline-offset: 2px;
 }
 
 .filter-button.is-active {
-  background: var(--color-primary, #6f3b1f);
-  border-color: var(--color-primary, #6f3b1f);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   color: #ffffff;
 }
 
 .empty-state {
   grid-column: 1 / -1;
-  border: 1px dashed #94a3b8;
-  border-radius: 1rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
   padding: 1rem;
-  background: #ffffff;
-  color: #64748b;
-  font-weight: 700;
-}
-.filter-button:hover,
-.filter-button:focus-visible {
-  border-color: var(--color-primary, #6f3b1f);
-  outline: 3px solid rgb(111 59 31 / 20%);
-  outline-offset: 2px;
-}
-
-.filter-button.is-active {
-  background: var(--color-primary, #6f3b1f);
-  border-color: var(--color-primary, #6f3b1f);
-  color: #ffffff;
-}
-
-.empty-state {
-  grid-column: 1 / -1;
-  border: 1px dashed #94a3b8;
-  border-radius: 1rem;
-  padding: 1rem;
-  background: #ffffff;
-  color: #64748b;
+  background: var(--color-surface);
+  color: var(--color-muted);
   font-weight: 700;
 }
 
+/* VALIDASI FORM & BUTTON SEKUNDER */
 .field-error {
   min-height: 1.4rem;
   margin: 0;
@@ -858,6 +841,7 @@ fieldset label {
   background: #cbd5e1;
 }
 
+/* STATUS KATALOG JSON */
 .catalog-status {
   padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
@@ -880,4 +864,27 @@ fieldset label {
 .catalog-status.error {
   background: #fee2e2;
   color: #991b1b;
+}
+
+/* P14 Bootstrap Brand & Component Alignment */
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-strong);
+  --bs-btn-hover-border-color: var(--color-primary-strong);
+  --bs-btn-active-bg: var(--color-primary-strong);
+  --bs-btn-active-border-color: var(--color-primary-strong);
+}
+
+.product-card,
+.js-product-card {
+  margin-block: 0;
+  padding: 0;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.accordion-button:not(.collapsed) {
+  color: var(--color-primary-strong);
+  background-color: var(--color-tint);
 }
