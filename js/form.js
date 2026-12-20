@@ -126,3 +126,15 @@ form.addEventListener("submit", (event) => {
 });
 
 muatPreferensi();
+
+function validasiTopik() {
+  const topikError = document.querySelector("#topik-error");
+  const checkedInput = Array.from(topikInputs).find((input) => input.checked);
+  const pesan = checkedInput ? "" : "Pilih topik pertanyaan.";
+
+  topikInputs.forEach((input) => input.setCustomValidity(pesan));
+  if (topikError) {
+    topikError.textContent = pesan;
+  }
+  return Boolean(checkedInput);
+}
